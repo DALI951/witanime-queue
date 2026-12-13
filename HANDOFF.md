@@ -2,6 +2,8 @@
 
 State as of 2026-12-13.
 
+**Repo:** https://github.com/DALI951/witanime-queue (public, `main`, pushed + `build` workflow running).
+
 ## Done
 
 - Repo scaffolded end-to-end, all files filled with working code (no placeholders):
