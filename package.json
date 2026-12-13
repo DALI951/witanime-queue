@@ -9,7 +9,7 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test tests/lib.test.js tests/queue.test.js",
     "build:extension": "node scripts/pack-extension.mjs",
     "dist": "npm run build:extension && electron-builder --win nsis portable --publish never",
     "dist:portable": "npm run build:extension && electron-builder --win portable --publish never"
