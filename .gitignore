@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-extension/
+*.zip
+downloads/
+queue-state.json
+.env
+*.log

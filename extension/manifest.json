@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Witanime Queue",
+  "version": "1.0.0",
+  "description": "Batch-scrape episode links from Witanime / Blkom and hand them to the Witanime Queue desktop app (IDM-style, one file at a time).",
+  "permissions": ["tabs", "scripting", "storage", "activeTab"],
+  "host_permissions": [
+    "*://witanime.site/*",
+    "*://*.witanime.site/*",
+    "*://*.witanime.com/*",
+    "*://blkom.com/*",
+    "*://*.blkom.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["*://witanime.site/*", "*://*.witanime.site/*", "*://*.witanime.com/*", "*://blkom.com/*", "*://*.blkom.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Witanime Queue" }
+}

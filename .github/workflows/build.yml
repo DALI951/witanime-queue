@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-pack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Pack extension
+        run: npm run build:extension
+
+      - name: Upload extension zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: dist-extension/*.zip
+          if-no-files-found: error
+
+      - name: Build app (no publish)
+        run: npm run dist
+
+      - name: Upload app installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+          if-no-files-found: error

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+<title>Witanime Queue</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="dot" id="dot"></span>
+      <strong>Witanime Queue</strong>
+      <span class="meta" id="meta">booting…</span>
+    </div>
+    <div class="actions">
+      <button id="btnStart" title="Start / resume">Start</button>
+      <button id="btnPause" title="Pause after current file">Pause</button>
+      <button id="btnClear" class="ghost" title="Remove finished / failed rows">Clear finished</button>
+      <button id="btnFolder" class="ghost" title="Change download folder">Folder</button>
+    </div>
+  </header>
+
+  <section class="manual">
+    <input id="manualUrl" type="text" placeholder="Paste a direct video / episode URL and press Enter" spellcheck="false" />
+    <input id="manualEp" type="number" min="0" placeholder="ep" class="ep" />
+    <button id="btnAdd">Add</button>
+  </section>
+
+  <main class="table">
+    <div class="thead">
+      <span class="c-ep">EP</span>
+      <span class="c-name">FILE</span>
+      <span class="c-bar">PROGRESS</span>
+      <span class="c-size">SIZE</span>
+      <span class="c-act"></span>
+    </div>
+    <div id="rows" class="rows"></div>
+    <p id="empty" class="empty">No downloads yet. Open witanime/blkom in Chrome with the extension, or paste a URL above.</p>
+  </main>
+
+  <footer class="log">
+    <div class="log-head">
+      <span>LOG</span>
+      <span id="port" class="meta"></span>
+    </div>
+    <pre id="log"></pre>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
