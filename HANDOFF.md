@@ -3,6 +3,7 @@
 State as of 2026-12-13.
 
 **Repo:** https://github.com/DALI951/witanime-queue (public, `main`, pushed + `build` workflow running).
+**Release:** https://github.com/DALI951/witanime-queue/releases/tag/v1.0.0 — Setup 77.9 MB, Portable 77.7 MB, extension zip, SHA256SUMS (CI green, 2026-12-13).
 
 ## Done
 
