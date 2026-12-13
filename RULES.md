@@ -30,11 +30,20 @@ desktop app (`app/`, CommonJS main + vanilla renderer). They only talk over a lo
 
 ## Do nots
 
-- No secrets, cookies, tokens, or scraped personal data in the repo.
-- No dependency on a headless browser or Playwright for scraping — the user's own logged-in tab is
+- No secrets, cookies, tokens, or scraped personal data in the repo.- No dependency on a headless browser or Playwright for scraping — the user's own logged-in tab is
   the crawler; that's what keeps it simple and unblocked.
 - Don't add a remote server, telemetry, or auto-update phone-home. Local-only by design.
 - Don't bypass DRM/paywalls or add host-specific "premium unlock" tricks.
+
+## Environment gotchas (this machine, 2026-12-13)
+
+- `npm install` runs, but **npm blocks lifecycle scripts** here (`allow-scripts` warning) → `electron`'s
+  postinstall never downloads its binary, and running `node node_modules/electron/install.js` exits 0
+  without extracting. Fix used: `npm install --ignore-scripts`, then unzip the cached
+  `%LOCALAPPDATA%\electron\Cache\electron-v33.4.11-win32-x64.zip` into `node_modules\electron\dist`
+  and write `path.txt` = `electron.exe`.
+- `aria2c` **is installed** on this PC (app reports `backend: "aria2c"`), so that's the active backend.
+- `node --test tests/*.test.js` does **not** glob on Node 20 (CI) → list test files explicitly.
 
 ## Decisions
 

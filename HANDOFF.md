@@ -23,7 +23,8 @@ State as of 2026-12-13.
 
 ## In progress / unverified
 
-- `npm ci` + `npm test` + `npm start` have NOT been run yet on this machine (first run pending).
+- `npm test` = 13/13 green locally and in CI; app smoke-tested: `npm start` equivalent launched, `GET /hello`
+  returned `{"app":"witanime-queue","port":47610,"backend":"aria2c","dir":"...Downloads\\WitanimeQueue"}`.
 - Extension never loaded in a real Chrome yet, so the witanime/blkom selectors are **UNVERIFIED**
   against live markup. Expect one round of selector tuning on the real series page.
 - The actual download of a real episode file (Ragna Crimson ep 8) is unproven end-to-end.
